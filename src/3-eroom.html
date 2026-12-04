@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défi EROOM · EcoQuest</title>
+<style>
+/*@B*/
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:center}
+.hi{grid-template-columns:1.4fr .6fr}
+.card{padding:24px;background:var(--wh);border-radius:28px;box-shadow:0 0 0 1px #2424241a,var(--sh)}
+.mo{display:grid;justify-items:center;margin:0;font:800 clamp(40px,6.4vw,74px)/1 var(--hf)}
+.mo span{padding:4px 18px;border-radius:18px;background:var(--wh);box-shadow:0 0 0 1px #2424241a,var(--sh);transform:rotate(-4deg)}
+.mo span+span{background:var(--co);transform:rotate(3deg) translateX(12%);margin-top:-6px;animation:fl 1s .4s both}
+@keyframes fl{from{transform:rotate(-4deg) rotateY(180deg);opacity:0}}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="w top"><!--@LOGO--><!--@ST:3--></header>
+<main>
+<section class="w g2 hi" style="padding-bottom:36px">
+ <div>
+  <h1>La loi de Moore, à l’envers</h1>
+  <p style="font-size:19px">Les puces sont devenues plus rapides, alors les logiciels ont grossi. EROOM inverse la logique : en optimisant régulièrement les logiciels, nos ordinateurs actuels peuvent en faire deux fois plus.</p>
+ </div>
+ <p class="mo" aria-label="MOORE à l’envers donne EROOM"><span>MOORE</span><span>EROOM</span></p>
+</section>
+<section class="w g2" style="align-items:stretch;padding-bottom:48px">
+ <div class="card">
+  <h2 style="font-size:28px">La règle officielle</h2>
+  <p>1. La première page peut tout charger : c’est la référence.<br>2. Chaque changement de page allège d’au moins un tiers,<br>3. jusqu’à un seuil choisi par chaque équipe.</p>
+  <small>Source : <a href="https://www.nuitdelinfo.com/defis/01a21de4-098c-77c2-af32-483d7b169aa9">Nuit de l’Info</a>, d’après <a href="https://boavizta.org/eroom">EROOM de Boavizta</a>.</small>
+ </div>
+ <div class="card" style="background:var(--li)">
+  <h2 style="font-size:28px">Notre engagement</h2>
+  <p>Nous avons choisi un seuil de <b>8 Ko</b>. Chaque page pèse au plus les deux tiers de la précédente, ou 8 Ko une fois le seuil atteint.</p>
+  <small>Les poids sont mesurés en direct dans votre navigateur et affichés dans le badge, avec le total de la session.</small>
+ </div>
+</section>
+<style>
+.v{background:var(--wh);padding-block:clamp(40px,6vw,72px)}
+label{font-weight:600}input{width:100%;height:44px;accent-color:var(--co)}
+.o{font:800 clamp(21px,3vw,28px)/1.2 var(--hf);margin:16px 0}
+#s div{display:grid;grid-template-columns:4.4em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+#s span{position:relative;height:26px;background:var(--cr);border-radius:9px}
+#s i,#s u{position:absolute;left:0;inset-block:0;background:var(--la);border-radius:9px;transition:.4s}
+#s .f i{background:var(--li)}#s u{inset-block:8px;background:var(--co);margin-left:4px}
+#s b{text-align:right;white-space:nowrap;font-weight:400}.a div{animation:up .5s backwards}.a u{animation:gw 1s .9s backwards}@keyframes up{from{opacity:0;transform:translateX(-20px)}}@keyframes gw{from{width:0}}
+</style>
+<section class="v"><div class="w">
+ <h2>L’escalier des poids</h2>
+ <p>Les barres montrent le poids maximal autorisé : lavande pendant la baisse, lime au seuil. Les traits corail sont vos vraies pages.</p>
+ <div class="g2"><div><label for="a">Première page : <span id="av"></span></label><input id="a" type="range" min="0" max="100" step="any" value="40"></div><div><label for="b">Seuil : <span id="bv"></span></label><input id="b" type="range" min="1" max="40" value="8"></div></div>
+ <p class="o" id="o" aria-live="polite"></p>
+ <div id="s" class="a"></div>
+</div></section>
+<nav class="w top" style="padding-block:36px" aria-label="Étape suivante"><h2 style="margin:0;font-size:28px">À vous de jouer</h2><a class="btn" href="adventure.html">Commencer la quête →</a></nav>
+</main>
+<!--@WT-->
+<script>
+var P=3,PN='EROOM';
+/*@T*/
+{
+const $=i=>document.getElementById(i),f=EQ.f,A=$('a'),B=$('b'),v=x=>2048*2560**(x/100);
+const draw=()=>{
+ const st=v(A.value),fl=B.value*1024,r=EQ.c()?EQ.s():[];let w=st,h='',hit=0;
+ $('av').textContent=f(st);$('bv').textContent=f(fl);
+ for(let i=0;i<8;i++){if(i){w=Math.max(w*2/3,fl);if(w==fl&&!hit)hit=i+1}
+  h+=`<div style="animation-delay:${i*.08}s"><small>Page ${i+1}</small><span class="${i&&w==fl?'f':''}"><i style="width:${Math.max(2,w/st*100)}%"></i>${r[i]?`<u style="width:${Math.max(2,Math.min(99,r[i].e/st*100))}%"></u>`:''}</span><b>${f(w)}</b></div>`}
+ $('s').innerHTML=h;
+ $('o').textContent=st<=fl?'Ce départ est déjà sous le seuil.':hit?`Depuis ${f(st)}, le seuil de ${f(fl)} est atteint à la page ${hit}.`:`Huit pages ne suffisent pas pour atteindre ${f(fl)}.`};
+A.oninput=B.oninput=()=>{$('s').className='';draw()};
+EQ.on(()=>{const s=EQ.s();if(s[0].p==1)A.value=Math.log(s[0].e/2048)/Math.log(2560)*100;draw()});
+draw();
+}
+</script>
+</body>
+</html>

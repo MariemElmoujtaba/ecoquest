@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoQuest — La planète numérique</title>
+<meta name="description" content="Un parcours ludique pour découvrir l’éco-conception web. Chaque page pèse au moins un tiers de moins que la précédente.">
+<link rel="preload" href="nunito-800.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<style>
+/* VOICE   ludique mais sérieux : un produit soigné, pas un jouet
+   IDEA    ECO, planète-ballon retenue par un poids ; chaque page allège ce poids
+   PICTURE ECO au-dessus d’un poids en fonte qui affiche le vrai poids de la page
+   COLOUR  crème dominant, blanc, corail en accent ; lime et lavande en touches
+   TYPE    Nunito 800 (sous-ensemble) pour les titres de l’accueil, polices système ensuite */
+@font-face{font-family:Nu;src:url(nunito-800.woff2) format("woff2");font-weight:700 800;font-display:swap}
+/*@B*/
+:root{--hf:Nu,ui-rounded,system-ui,sans-serif}
+h3{font-size:21px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.js .rv.on{opacity:1;transform:none}
+.js .rv li{opacity:0}.js .rv.on li{opacity:1;animation:up .6s backwards}.rv li:nth-child(2){animation-delay:.12s}.rv li:nth-child(3){animation-delay:.24s}.rv li:nth-child(4){animation-delay:.36s}.rv li:nth-child(5){animation-delay:.48s}.rv li:nth-child(6){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+</style>
+</head>
+<body>
+<header class="w top"><!--@LOGO--><!--@ST:1--><!--@MB--></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(12px,3vw,36px) clamp(48px,7vw,96px)}
+.ey{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;padding:6px 14px 6px 10px;border-radius:99px;background:var(--wh);box-shadow:0 0 0 1px #24242422;font-size:14px;font-weight:600}
+.ey i{width:10px;height:10px;border-radius:50%;background:var(--co)}
+.hero h1{font-size:clamp(44px,6.6vw,86px);line-height:1;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 68%,var(--li) 68% 92%,transparent 92%)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:36ch;margin-bottom:32px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.cta small{max-width:26ch;line-height:1.4}
+.art{position:relative;aspect-ratio:1/1.05;max-width:520px;width:100%;justify-self:center}
+.s1{position:absolute;left:8%;top:4%;width:84%;aspect-ratio:1;border-radius:50%;background:var(--co);animation:sc 1s cubic-bezier(.2,1.3,.4,1) both}
+.grp,.grp>div{position:absolute;inset:0}.grp{animation:dr 1.3s cubic-bezier(.25,1.4,.45,1) .2s both}.grp>.lp{animation:bob 3.2s ease-in-out 1.5s infinite}
+.s2{position:absolute;right:4%;bottom:10%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--la);animation:sc .8s .5s both,fl 6s ease-in-out 1.3s infinite}
+.bal{position:absolute;left:20%;top:7%;width:60%;transition:transform .4s}
+.bal:hover{transform:rotate(-6deg) scale(1.04)}
+.str{position:absolute;left:50%;top:57%;height:16%;border-left:2px solid var(--ch)}
+.iron{position:absolute;left:50%;top:71%;transform:translateX(-50%);display:grid;justify-items:center;width:clamp(124px,15vw,150px);transform-origin:50% -60%;animation:sw 3.2s ease-in-out 1.5s infinite}
+.iron::before{content:"";width:32%;aspect-ratio:1.7;border:6px solid var(--ch);border-bottom:0;border-radius:99px 99px 0 0;margin-bottom:-3px}
+.iron div{width:100%;padding:16px 8px 12px;background:var(--ch);color:var(--cr);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);text-align:center;line-height:1.15}
+.iron b{display:block;font:800 clamp(20px,2.3vw,25px) var(--hf)}.iron small{font-size:12px;opacity:.85}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes sw{50%{transform:translateX(-50%) rotate(-4deg)}}@keyframes dr{from{transform:translateY(-60%);opacity:0}}@keyframes sc{from{transform:scale(.5);opacity:0}}
+@keyframes fl{50%{transform:translate(-14px,-18px)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.art{max-width:400px}}
+</style>
+<main>
+<section class="w hero">
+ <div>
+  <span class="ey"><i></i>Nuit de l’Info 2026 · défi EROOM</span>
+  <h1>Rendons notre planète numérique <em>plus légère.</em></h1>
+  <p class="lede">Découvrez comment de petits gestes numériques peuvent rendre le web plus léger et plus durable.</p>
+  <div class="cta"><a class="btn" href="discover.html">Commencer l’aventure <span aria-hidden="true">→</span></a><small>Six étapes, environ quatre minutes. Chaque page pèse au moins un tiers de moins que la précédente.</small></div>
+ </div>
+ <div class="art">
+  <span class="s1"></span><span class="s2 lp"></span>
+  <div class="grp"><div class="lp"><div class="str" aria-hidden="true"></div>
+  <div class="bal"><!--@ECO:welcome--></div>
+  <div class="iron lp"><div><b id="hw">…</b><small>poids de cette page</small></div></div></div></div>
+ </div>
+</section>
+
+<style>
+.band{background:var(--wh);padding-block:clamp(56px,7vw,96px)}
+.jh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:16px 56px;align-items:end;margin-bottom:52px}
+.jh p{margin:0}
+.road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:12px;list-style:none;margin:0;padding:0}
+.road::before{content:"";position:absolute;left:8%;right:8%;top:162px;border-top:2px dashed #24242455}
+.road li{position:relative;padding-top:calc(124px - var(--s)/1.15);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.kg{display:grid;place-items:end center;width:var(--s);aspect-ratio:1.15}
+.kg::before{content:"";width:32%;aspect-ratio:1.7;border:solid var(--ch);border-width:calc(var(--s)/18) calc(var(--s)/18) 0;border-radius:99px 99px 0 0;margin-bottom:-2px}
+.kg i{width:100%;height:72%;background:var(--c,var(--ch));clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.road b{display:grid;place-items:center;width:30px;height:30px;margin-top:14px;border:var(--b);border-radius:50%;background:var(--wh);font:800 14px var(--hf);position:relative}
+.road li:first-child b{background:var(--co);border-color:var(--co)}
+.road span{font:800 17px var(--hf)}.road small{line-height:1.35;max-width:16ch}
+.note{margin:32px 0 0;font-size:15px;max-width:80ch}
+@media(max-width:760px){.jh{grid-template-columns:1fr}.road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.road::before{display:none}}
+</style>
+<section class="band">
+ <div class="w rv">
+  <div class="jh"><h2>Six étapes, chacune plus légère que la précédente.</h2><p>ECO est une petite planète-ballon retenue par un poids. Chaque page doit peser au moins un tiers de moins que la précédente, jusqu’à notre seuil de 8 Ko. À la fin, ECO s’envole.</p></div>
+  <ol class="road">
+   <li style="--s:120px"><span class="kg"><i style="--c:#FF6B5E"></i></span><b>1</b><span>Accueil</span><small>La page de référence : elle peut tout charger.</small></li>
+   <li style="--s:98px"><span class="kg"><i></i></span><b>2</b><span>Découvrir</span><small>Images, code et données, expliqués.</small></li>
+   <li style="--s:80px"><span class="kg"><i></i></span><b>3</b><span>EROOM</span><small>La règle, dessinée en escalier.</small></li>
+   <li style="--s:65px"><span class="kg"><i></i></span><b>4</b><span>Quête</span><small>Aidez ECO à se délester.</small></li>
+   <li style="--s:53px"><span class="kg"><i style="--c:#A99AF7"></i></span><b>5</b><span>Bilan</span><small>Vos vrais chiffres, page par page.</small></li>
+   <li style="--s:44px"><span class="kg"><i style="--c:#B8E986"></i></span><b>6</b><span>Final</span><small>ECO, léger et libre.</small></li>
+  </ol>
+  <p class="note">La surface de chaque poids vaut les deux tiers de la précédente : la plus petite baisse que la règle autorise. Ces formes illustrent la règle. Le badge en bas à gauche affiche vos vrais poids, page et session, tout au long du parcours.</p>
+ </div>
+</section>
+
+<style>
+.meet{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(56px,7vw,96px)}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.moods li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 12px;border-radius:20px;background:var(--wh);box-shadow:0 0 0 1px #2424241a;font-size:14px;font-weight:600;text-align:center;transition:transform .3s,box-shadow .3s}
+.moods li:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #2424241a,var(--sh)}
+.moods svg{width:100%;max-width:84px}
+@media(max-width:860px){.meet{grid-template-columns:1fr}}
+@media(max-width:520px){.moods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="w meet rv">
+ <div>
+  <h2>ECO, votre guide</h2>
+  <p>Une petite planète qui s’alourdit avec le web et s’allège quand on le nettoie. Son humeur suit votre parcours.</p>
+ </div>
+ <ul class="moods">
+  <li><!--@ECO:welcome-->Bonjour</li>
+  <li><!--@ECO:curious-->Curieux</li>
+  <li><!--@ECO:learning-->Studieux</li>
+  <li><!--@ECO:happy-->Heureux</li>
+  <li><!--@ECO:achievement-->Fier</li>
+ </ul>
+</section>
+
+<style>
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:28px 0 clamp(64px,8vw,104px)}
+.learn li{padding:28px 26px 26px;background:var(--wh);border-radius:28px;box-shadow:0 0 0 1px #2424241a,var(--sh);transition:transform .3s}
+.learn li:hover{transform:translateY(-4px)}
+.learn li:nth-child(2){border-radius:28px 72px 28px 28px}
+.learn svg{width:52px;height:52px;margin-bottom:14px}
+.learn p{margin:0;font-size:16px}
+@media(max-width:760px){.learn{grid-template-columns:1fr}}
+</style>
+<section class="w rv">
+ <h2 style="max-width:18ch">Ce que vous allez apprendre en chemin</h2>
+ <ul class="learn">
+  <li><svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#242424" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="12" width="48" height="36" rx="8" fill="#A99AF7"/><circle cx="22" cy="26" r="5" fill="#FFF8F0"/><path d="M8 44l14-12 10 8 8-6 12 10" fill="#B8E986"/></svg><h3>Des images plus légères</h3><p>La bonne taille, le bon format, ou pas de fichier image du tout.</p></li>
+  <li><svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L6 30l14 16M40 14l14 16-14 16" stroke="#242424"/><path d="M34 10L26 50" stroke="#FF6B5E"/></svg><h3>Un code plus propre</h3><p>Pas de framework là où trois lignes de CSS suffisent.</p></li>
+  <li><svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#242424" stroke-width="2.5"><ellipse cx="30" cy="14" rx="20" ry="7" fill="#B8E986"/><path d="M10 14v30c0 4 9 7 20 7s20-3 20-7V14" fill="#B8E986"/><path d="M10 29c0 4 9 7 20 7s20-3 20-7"/><path d="M40 38l12 12m0-12L40 50" stroke="#FF6B5E" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Moins de données inutiles</h3><p>Chaque requête, traceur ou vidéo en lecture automatique a un coût.</p></li>
+ </ul>
+</section>
+
+<style>
+.go{background:var(--co);padding-block:clamp(56px,7vw,88px)}
+.go .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.go h2{margin:0;max-width:16ch}.go .btn:hover{background:var(--wh)}
+footer{background:var(--ch);color:var(--cr);padding-block:28px;font-size:15px}
+footer p{margin:0}
+</style>
+<section class="go"><div class="w rv"><h2>ECO vous attend. On y va ?</h2><a class="btn" href="discover.html">Commencer l’aventure <span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer><div class="w"><p>EcoQuest, réalisé pour le défi EROOM de la Nuit de l’Info 2026.</p></div></footer>
+<!--@WT-->
+<script>
+var P=1,PN='Accueil';
+/*@T*/
+/*@MJ*/
+{
+const r=document.querySelectorAll('.rv'),o='IntersectionObserver'in window&&new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}}),{threshold:.15});
+r.forEach(x=>o?o.observe(x):x.classList.add('on'));
+EQ.on(()=>{const h=document.getElementById('hw'),v=EQ.c().e,z=performance.now(),g=()=>{const k=Math.min(1,(performance.now()-z)/1200);h.textContent=EQ.f(v*(1-(1-k)**3));k<1&&requestAnimationFrame(g)};g()});
+}
+</script>
+</body>
+</html>

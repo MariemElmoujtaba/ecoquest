@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilan · EcoQuest</title>
+<style>
+/*@B*/
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 18px}
+.k div,.cd{padding:16px 18px;background:var(--wh);border-radius:20px;box-shadow:0 0 0 1px #2424241a;font-size:14px}
+.k div:first-child{background:var(--co);box-shadow:none}
+.k b{display:block;font:800 clamp(24px,3vw,34px)/1.2 var(--hf)}
+.m{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 4px;border-top:1.5px dashed #2424242a;text-align:left}
+td+td+td+td,th+th+th+th{text-align:right;white-space:nowrap}
+.bc{width:40%}td i{display:block;height:12px;border-radius:9px;background:var(--la);animation:gr 1s ease-out backwards}
+tr:first-child i{background:var(--co)}@keyframes gr{from{width:0}}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.d{background:conic-gradient(var(--li) var(--p),#2424241a 0);transition:--p 1.6s ease-out;display:grid;place-items:center;width:150px;aspect-ratio:1;margin:6px auto 14px;border-radius:50%;font:800 28px var(--hf)}
+.d span{display:grid;place-items:center;width:74%;aspect-ratio:1;border-radius:50%;background:var(--wh)}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bg p{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;line-height:1.2;opacity:.4}
+.bg p.y{opacity:1}
+.bg u{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--li);font:800 14px var(--hf);text-decoration:none}
+@media(max-width:860px){.k{grid-template-columns:1fr 1fr}.m{grid-template-columns:1fr}}
+@media(max-width:480px){.bc{display:none}}
+</style>
+</head>
+<body>
+<header class="w top"><!--@LOGO--><!--@ST:5--></header>
+<main class="w">
+<h1 style="font-size:clamp(34px,5vw,54px)">Le bilan de votre parcours</h1>
+<p id="ns">Chaque chiffre a été mesuré dans ce navigateur, pendant cette session.</p>
+<div class="k">
+ <div>Page actuelle<b id="a">…</b><span id="at"></span></div>
+ <div>Total session<b id="b">…</b><span id="bt"></span></div>
+ <div>Réduction<b id="c">…</b>depuis la page 1</div>
+ <div>Pages visitées<b id="v">…</b>sur 6 étapes</div>
+</div>
+<div class="m">
+ <section class="cd"><h2 style="font-size:24px">Page par page</h2><table><thead><tr><th>#<th>Page<th class="bc"><th>Poids<th>Règle<tbody id="t"></table><p style="margin:12px 0 0">✓ : la page pèse au plus les 2/3 de la précédente, ou 8 Ko.</p></section>
+ <section class="cd"><h2 style="font-size:24px">Vers le seuil de 8 Ko</h2><div class="d" id="p"><span id="pv">…</span></div>
+  <div class="bg" id="g"><p><u>⅓</u>Premier tiers<p><u>✓</u>Règle tenue<p><u>8</u>Poids plume<p><u>5</u>Explorateur</div></section>
+</div>
+<div class="top"><a class="btn" href="final.html">Terminer le parcours →</a></div>
+</main>
+<!--@WT-->
+<script>
+var P=5,PN='Bilan';
+/*@T*/
+EQ.on(()=>{const $=i=>document.getElementById(i),f=EQ.f,s=EQ.s(),c=EQ.c(),r=s[0].e,n=s.length,T=k=>s.reduce((a,x)=>a+x[k],0);
+ $('a').textContent=f(c.e);$('at').textContent='transféré : '+f(c.t);
+ $('b').textContent=f(T('e'));$('bt').textContent='transféré : '+f(T('t'));
+ $('c').textContent=n>1?EQ.pc(c.e,r):'—';$('v').textContent=n;
+ if(EQ.ns())$('ns').textContent='Votre navigateur bloque le stockage de session : seule cette page est affichée.';
+ $('t').innerHTML=s.map((x,i)=>`<tr><td>${i+1}<td>${x.n}<td class="bc"><i style="width:${Math.max(3,x.e/r*100)}%;animation-delay:${i*.12}s"></i><td>${f(x.e)}<td>${i?EQ.ok(i)?'✓':'✗':'réf.'}`).join('');
+ const p=Math.round(c.e<=EQ.FL?100:Math.max(0,(r-c.e)/(r-EQ.FL)*100));$('p').style.setProperty('--p',p+'%');$('pv').textContent=p+' %';
+ const g=$('g').children;[s.some((x,i)=>i&&x.e<=s[i-1].e*2/3),n>1&&s.every((x,i)=>EQ.ok(i)),s.some(x=>x.e<=EQ.FL),n>4].forEach((v,i)=>v&&g[i].classList.add('y'))});
+</script>
+</body>
+</html>
