@@ -97,46 +97,7 @@ h3{font-size:21px}
  </div>
 </section>
 
-<style>
-.meet{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(56px,7vw,96px)}
-.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.moods li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 12px;border-radius:20px;background:var(--wh);box-shadow:0 0 0 1px #2424241a;font-size:14px;font-weight:600;text-align:center;transition:transform .3s,box-shadow .3s}
-.moods li:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #2424241a,var(--sh)}
-.moods svg{width:100%;max-width:84px}
-@media(max-width:860px){.meet{grid-template-columns:1fr}}
-@media(max-width:520px){.moods{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-<section class="w meet rv">
- <div>
-  <h2>ECO, votre guide</h2>
-  <p>Une petite planète qui s’alourdit avec le web et s’allège quand on le nettoie. Son humeur suit votre parcours.</p>
- </div>
- <ul class="moods">
-  <li><!--@ECO:welcome-->Bonjour</li>
-  <li><!--@ECO:curious-->Curieux</li>
-  <li><!--@ECO:learning-->Studieux</li>
-  <li><!--@ECO:happy-->Heureux</li>
-  <li><!--@ECO:achievement-->Fier</li>
- </ul>
-</section>
 
-<style>
-.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:28px 0 clamp(64px,8vw,104px)}
-.learn li{padding:28px 26px 26px;background:var(--wh);border-radius:28px;box-shadow:0 0 0 1px #2424241a,var(--sh);transition:transform .3s}
-.learn li:hover{transform:translateY(-4px)}
-.learn li:nth-child(2){border-radius:28px 72px 28px 28px}
-.learn svg{width:52px;height:52px;margin-bottom:14px}
-.learn p{margin:0;font-size:16px}
-@media(max-width:760px){.learn{grid-template-columns:1fr}}
-</style>
-<section class="w rv">
- <h2 style="max-width:18ch">Ce que vous allez apprendre en chemin</h2>
- <ul class="learn">
-  <li><svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#242424" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="12" width="48" height="36" rx="8" fill="#A99AF7"/><circle cx="22" cy="26" r="5" fill="#FFF8F0"/><path d="M8 44l14-12 10 8 8-6 12 10" fill="#B8E986"/></svg><h3>Des images plus légères</h3><p>La bonne taille, le bon format, ou pas de fichier image du tout.</p></li>
-  <li><svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14L6 30l14 16M40 14l14 16-14 16" stroke="#242424"/><path d="M34 10L26 50" stroke="#FF6B5E"/></svg><h3>Un code plus propre</h3><p>Pas de framework là où trois lignes de CSS suffisent.</p></li>
-  <li><svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#242424" stroke-width="2.5"><ellipse cx="30" cy="14" rx="20" ry="7" fill="#B8E986"/><path d="M10 14v30c0 4 9 7 20 7s20-3 20-7V14" fill="#B8E986"/><path d="M10 29c0 4 9 7 20 7s20-3 20-7"/><path d="M40 38l12 12m0-12L40 50" stroke="#FF6B5E" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Moins de données inutiles</h3><p>Chaque requête, traceur ou vidéo en lecture automatique a un coût.</p></li>
- </ul>
-</section>
 
 <style>
 .go{background:var(--co);padding-block:clamp(56px,7vw,88px)}

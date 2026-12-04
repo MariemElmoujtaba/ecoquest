@@ -83,18 +83,13 @@ pre{margin:0 0 18px;padding:18px;background:var(--ch);color:var(--cr);border-rad
 .req{list-style:none;margin:0 0 14px;padding:0}
 .req li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1.5px dashed #24242440}
 .req b{white-space:nowrap}
-.cut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
-.cut button{min-height:54px;padding:10px 14px;border:var(--b);border-radius:14px;background:var(--wh);font:700 15px var(--hf);color:var(--ch);cursor:pointer;text-align:left;transition:.2s}
-.cut button[aria-pressed=true]{background:var(--ch);color:var(--cr);text-decoration:line-through}
 </style>
 <section class="w sec rv">
  <div>
   <span class="n">3</span>
   <h2>Moins de données inutiles</h2>
   <p>La requête la plus légère est celle qu’on ne fait pas. Vidéos en lecture automatique, traceurs et widgets téléchargent des données, qu’on s’en serve ou non.</p>
-  <p><b>À vous :</b> que retireriez-vous d’un site simple ?</p>
-  <div class="cut" id="cut"><button type="button" aria-pressed="false">Vidéo automatique</button><button type="button" aria-pressed="false">Cinq graisses de police</button><button type="button" aria-pressed="false">Traceurs publicitaires</button><button type="button" aria-pressed="false">Widget de chat</button></div>
-  <p class="cap" id="cutm" style="margin-top:12px" aria-live="polite">Touchez pour retirer.</p>
+  <ul class="tips"><li>Pas de lecture automatique des vidéos.</li><li>Limiter les scripts tiers et les traceurs.</li><li>Une ou deux graisses de police, pas cinq.</li></ul>
  </div>
  <div class="card">
   <h3>Ce que cette page a téléchargé</h3>
@@ -127,8 +122,6 @@ const A=`/* Gros bouton sympa */
 }`,M='.bouton{background:#FF6B5E;border-radius:999px;padding:12px 24px}';
 let m=0;const cd=()=>{$('cd').textContent=m?M:A;$('cb').textContent=sz(m?M:A)+' octets';$('cr').textContent=m?EQ.pc(sz(M),sz(A))+', et le rendu est identique':'écrit par un humain';$('mn').textContent=m?'Voir l’original':'Minifier';$('mn').setAttribute('aria-pressed',!!m)};
 $('mn').onclick=()=>{m=!m;$('cd').classList.add('x');setTimeout(()=>{cd();$('cd').classList.remove('x')},250)};cd();
-const cut=$('cut').children,msg=['Touchez pour retirer.','Bon début.','ECO se sent déjà plus léger.','Presque !','Les quatre sont retirés : aucun n’est utile sur un site simple.'];
-for(const b of cut)b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');$('cutm').textContent=msg[[...cut].filter(x=>x.getAttribute('aria-pressed')=='true').length]};
 EQ.on(()=>{const e=[performance.getEntriesByType('navigation')[0],...performance.getEntriesByType('resource')].filter(Boolean);
  $('rq').innerHTML='';e.forEach(x=>{const li=document.createElement('li'),n=document.createElement('span'),b=document.createElement('b');n.textContent=x.name.split('/').pop().split('?')[0]||'page';b.textContent=f(x.encodedBodySize);li.append(n,b);$('rq').append(li)});
  if(!e.length)$('rq').textContent='Votre navigateur ne fournit pas ces mesures.'});

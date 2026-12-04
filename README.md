@@ -11,18 +11,18 @@ Un parcours de six pages avec ECO, une petite planète-ballon retenue par un « 
 | Information visible sur tout le parcours : poids total de la session et poids de la page courante | Badge en bas à gauche de chaque page : poids de la page, total de la session, limite et ✓/✗ |
 | Poids d’une page ≤ 2/3 de la précédente, ou ≤ au seuil | Vérifié en direct : `limite = max(précédente × 2/3, 8 Ko)` |
 | Choix d’un seuil minimum | **8 Ko (8 192 octets)**, atteint dès la page 4 |
-| Première page non « gonflée » | 31,1 Ko de contenu réel : illustrations, aperçu du parcours, cinq humeurs d’ECO, une police allégée |
+| Première page non « gonflée » | 23,8 Ko de contenu réel : illustration d’ECO, aperçu du parcours, une police allégée |
 
 ## Poids mesurés (fichiers non compressés)
 
 | Page | Poids | Limite |
 |---|---|---|
-| 1 Accueil (HTML + police 9,9 Ko) | 31,1 Ko | référence |
-| 2 Découvrir | 13,9 Ko | 20,7 Ko |
-| 3 EROOM | 8,64 Ko | 9,24 Ko |
-| 4 Quête | 7,88 Ko | 8,00 Ko |
-| 5 Bilan | 7,76 Ko | 8,00 Ko |
-| 6 Final | 7,30 Ko | 8,00 Ko |
+| 1 Accueil (HTML + police 9,9 Ko) | 23,8 Ko | référence |
+| 2 Découvrir | 12,9 Ko | 15,9 Ko |
+| 3 EROOM | 8,54 Ko | 8,62 Ko |
+| 4 Quête | 7,96 Ko | 8,00 Ko |
+| 5 Bilan | 7,84 Ko | 8,00 Ko |
+| 6 Final | 7,38 Ko | 8,00 Ko |
 
 La chaîne est aussi respectée avec gzip et brotli (`node build.js` vérifie les trois).
 
@@ -35,9 +35,16 @@ Le script `src/tracker.js` est intégré à chaque page. Il s’exécute après 
 - **Si l’API est absente :** on utilise la taille du HTML, avec la mention « estimé ».
 - **Session :** elle est gardée dans `sessionStorage` et repart de zéro sur la page d’accueil. Si le stockage est bloqué, seule la page courante est affichée, et le site le signale.
 
+## Navigation
+
+Le parcours avance dans un seul sens, car revenir à une page plus lourde contredit la règle par nature.
+- Le bouton « Retour » du navigateur ressert la page depuis sa mémoire (bfcache), donc aucune nouvelle mesure n’est enregistrée.
+- Une page plus lourde ouverte à la main est mesurée honnêtement, et le badge affiche alors ✗.
+- « Recommencer » et la page d’accueil démarrent une nouvelle session.
+
 ## Sobriété
 
-- Aucun framework ni dépendance. Une seule requête par page, plus une police sur l’accueil uniquement.
+- Aucun framework ni dépendance. Une seule requête par page, plus une police sur l’accueil uniquement. Pas de requête de favicon (`<link rel="icon" href="data:,">`).
 - Nunito 800 est réduite aux caractères utilisés, accents compris (10,2 Ko), puis remplacée par les polices système à partir de la page 2.
 - ECO est un SVG en ligne d’environ 1 Ko, avec cinq humeurs. Les jauges et les confettis sont en CSS.
 
@@ -67,6 +74,6 @@ Les animations n’utilisent que `transform` et `opacity`.
 
 ```
 npm i html-minifier-terser@7
-node build.js   # src/ → dist/, affiche la vérification des poids
+node build.js   # src/ → docs/, affiche la vérification des poids
 ```
-Publier le dossier `dist/` sur n’importe quel hébergement statique.
+Le dossier `docs/` est publié tel quel par GitHub Pages (branche main, dossier /docs).
